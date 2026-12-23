@@ -21,7 +21,7 @@ def metric(at, label):
     return next(m.value for m in at.metric if m.label.startswith(label)).replace("\\", "")
 
 
-at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+at = AppTest.from_file(str(ROOT / "views/example.py"), default_timeout=30).run()
 assert not at.exception, at.exception
 assert "No detectable effect" in text(at)
 assert [t.label for t in at.tabs] == ["Can we trust it?", "Did anyone respond?", "Did it pay off?", "What next?"]

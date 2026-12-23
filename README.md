@@ -44,6 +44,22 @@ On macOS or Linux, activate with `source .venv/bin/activate`. The app shows each
 and for campaign 8 its segments, a profit calculator with your own cost and margin, and the size of
 test needed next. It reads the saved summaries in `reports/`, so it needs no data download.
 
+## Analyze your own campaign
+
+The app's second page runs the same method on any shop's data. Upload two CSV files, purchases
+(customer ID, date, amount) and campaign recipients (customer ID), then enter the campaign's dates. To
+try it without data, choose the made-up sample.
+
+- **It needs** at least 12 full weeks of purchases before the campaign, ideally 18, and at least 100
+  active customers in each group.
+- **It refuses to answer** when the fake start dates show a false effect. In 200 made-up shops with
+  nothing wrong, it still refused 13.5%. When it did answer, its 95% interval contained the planted lift
+  94.8% of the time.
+- **It was checked** by exporting campaign 8 to CSV and uploading it, which gives the same result as the
+  original analysis.
+- **Privacy:** files are read in memory by the computer running the app, and the app doesn't save them.
+  If you host the app online, uploaded customer data goes to that server.
+
 ## Rebuild everything
 
 ```
@@ -56,6 +72,8 @@ python analysis/planted_lift.py 8
 python analysis/segments.py 8
 python analysis/worth_it.py 8
 python app_tests/test_app.py
+python app_tests/test_upload.py
+python app_tests/test_engine.py
 ```
 
 The build creates `data/promolens.duckdb` and runs every dbt test. The dropped matching method is in
