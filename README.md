@@ -44,6 +44,8 @@ On macOS or Linux, activate with `source .venv/bin/activate`. The app shows each
 and for campaign 8 its segments, a profit calculator with your own cost and margin, and the size of
 test needed next. It reads the saved summaries in `reports/`, so it needs no data download.
 
+The app follows your device's light or dark setting. To switch it yourself, use the menu at the top right.
+
 ## Analyze your own campaign
 
 The app's second page runs the same method on any shop's data. Upload two CSV files, purchases

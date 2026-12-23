@@ -3,12 +3,21 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-BLUE, ORANGE, GRAY, INK = "#2a78d6", "#eb6834", "#7d8794", "#14202e"
+# Streamlit doesn't rerun the app when someone switches theme, so nothing here may depend on
+# which theme is on: these colours are readable on both backgrounds, and text inherits its colour.
+BLUE, ORANGE, GRAY = "#3987e5", "#d95926", "#7d8794"
 STYLE = """<style>
 .stMainBlockContainer {max-width: 1080px; padding-top: 5rem;}
-.st-key-verdict {background: #f1f5fa; border-radius: 8px; padding: 1.75rem 2rem; margin-top: 0.75rem;}
-.st-key-verdict_failed {background: #fdf5e6; border-radius: 8px; padding: 1.75rem 2rem; margin-top: 0.75rem;}
+.st-key-verdict {background: light-dark(#f1f5fa, #141414); border-radius: 8px; padding: 1.75rem 2rem; margin-top: 0.75rem;}
+.st-key-verdict_failed {background: light-dark(#fdf5e6, #1f1804); border-radius: 8px; padding: 1.75rem 2rem; margin-top: 0.75rem;}
 @media (max-width: 640px) {.st-key-verdict, .st-key-verdict_failed {padding: 1.25rem 1rem;}}
+.range {position: relative; height: 112px;}
+.range * {position: absolute; white-space: nowrap;}
+.range .zero {top: 0; height: 84px; border-left: 1.5px dashed currentColor;}
+.range .none {top: -4px; margin-left: 7px; font-size: 13px; opacity: 0.8;}
+.range .bar {top: 52px; height: 16px; border-radius: 8px; opacity: 0.35;}
+.range .dot {top: 51px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;}
+.range .end {top: 80px; transform: translateX(-50%); font-size: 14px; font-weight: 600;}
 </style>"""
 
 
@@ -36,35 +45,20 @@ def interval_chart(rows, title, cur="$"):
     base = alt.Chart(data).encode(y=alt.Y("name:N", sort=order, title=None, axis=alt.Axis(labelLimit=260, ticks=False, domain=False)), color=colour, tooltip=tips)
     bars = base.mark_rule(strokeWidth=2).encode(x=alt.X("low:Q", title=title), x2="high:Q")
     dots = base.mark_circle(size=90, opacity=1).encode(x="estimate:Q")
-    zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=INK).encode(x="x:Q")
+    zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=GRAY).encode(x="x:Q")
     return (zero + bars + dots).properties(height=34 * len(order) + 40)
 
 
-def range_chart(r, colour, cur="$"):
+def range_picture(r, colour, cur="$"):
     """One result drawn large, with its ends labelled."""
     edge = max(abs(r["low"]), abs(r["high"]), 0.01) * 1.35
-    data = pd.DataFrame([r])
-    x = alt.Scale(domain=[-edge, edge], nice=False)
-    zero = alt.Chart(pd.DataFrame({"x": [0], "label": ["No change"]}))
-    ends = pd.DataFrame([{"x": r["low"], "label": plain(r["low"], cur)}, {"x": r["high"], "label": plain(r["high"], cur)}])
-    parts = [
-        zero.mark_rule(color=INK, strokeDash=[3, 3]).encode(x=alt.X("x:Q", scale=x, axis=None)),
-        zero.mark_text(color="#4d5a69", fontSize=13, y=8, dx=6, align="left").encode(x="x:Q", text="label:N"),
-        alt.Chart(data).mark_bar(color=colour, opacity=0.3, height=16, cornerRadius=8).encode(x=alt.X("low:Q", scale=x), x2="high:Q", y=alt.value(60)),
-        alt.Chart(data).mark_circle(color=colour, size=260, opacity=1, stroke="white", strokeWidth=2).encode(x="estimate:Q", y=alt.value(60)),
-        alt.Chart(ends).mark_text(color=INK, fontSize=14, fontWeight=600).encode(x="x:Q", y=alt.value(94), text="label:N"),
-    ]
-    return alt.layer(*parts).properties(height=112).configure(
-        view=alt.ViewConfig(stroke=None, fill=None), background="transparent", font="Source Sans, Source Sans Pro, sans-serif")
-
-
-def detection_chart(planted):
-    data = pd.DataFrame([{"lift": r["planted"], "found": r["unmatched"]["detected"]} for r in planted["results"]])
-    return alt.Chart(data).mark_line(color=BLUE, strokeWidth=2, point=alt.OverlayMarkDef(size=70, color=BLUE)).encode(
-        x=alt.X("lift:Q", title="True lift ($ per household per week)", axis=alt.Axis(grid=False, tickMinStep=1)),
-        y=alt.Y("found:Q", title="Chance of detecting it", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 1])),
-        tooltip=[alt.Tooltip("lift:Q", title="True lift ($)"), alt.Tooltip("found:Q", title="Detected", format=".0%")],
-    ).properties(height=280)
+    at = {k: 50 + 50 * r[k] / edge for k in ("low", "estimate", "high")}
+    low, high = plain(r["low"], cur), plain(r["high"], cur)
+    return (f'<div class="range" role="img" aria-label="Estimate {plain(r["estimate"], cur)}, range {low} to {high}">'
+            f'<span class="zero" style="left:50%"></span><span class="none" style="left:50%">No change</span>'
+            f'<span class="bar" style="left:{at["low"]:.2f}%;width:{at["high"] - at["low"]:.2f}%;background:{colour}"></span>'
+            f'<span class="dot" style="left:{at["estimate"]:.2f}%;background:{colour}"></span>'
+            f'<span class="end" style="left:{at["low"]:.2f}%">{low}</span><span class="end" style="left:{at["high"]:.2f}%">{high}</span></div>')
 
 
 def weekly_chart(weekly, campaign=None, names=("Recipients", "Other households"), x_title="Week of 2017", cur="$"):
@@ -80,7 +74,7 @@ def weekly_chart(weekly, campaign=None, names=("Recipients", "Other households")
     )
     if not campaign:
         return lines.properties(height=300)
-    band = alt.Chart(pd.DataFrame({"a": [campaign[0] - 0.5], "b": [last]})).mark_rect(color="#e6ecf3").encode(x="a:Q", x2="b:Q")
+    band = alt.Chart(pd.DataFrame({"a": [campaign[0] - 0.5], "b": [last]})).mark_rect(color="#888888", opacity=0.2).encode(x="a:Q", x2="b:Q")
     return (band + lines).properties(height=300)
 
 
@@ -92,7 +86,7 @@ def verdict_panel(title, body, label, r, passed, cur="$"):
             st.write(body)
         with picture:
             st.caption(label)
-            st.altair_chart(range_chart(r, BLUE if passed else GRAY, cur), width="stretch", theme=None)
+            st.html(range_picture(r, BLUE if passed else GRAY, cur))
 
 
 def profit_result(net, cur="$", who="household"):
