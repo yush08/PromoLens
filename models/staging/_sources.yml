@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: raw
+    description: Complete Journey tables, copied by scripts/export_raw.py
+    config:
+      meta:
+        external_location: "data/raw/{name}.parquet"
+    tables:
+      - name: transactions
+      - name: products
+      - name: promotions
+      - name: demographics
+      - name: campaigns
+      - name: campaign_descriptions
+      - name: coupons
+      - name: coupon_redemptions

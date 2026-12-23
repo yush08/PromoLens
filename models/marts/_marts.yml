@@ -1,0 +1,47 @@
+version: 2
+models:
+  - name: household_weekly_spend
+    description: One row per household per week, zero-filled. Weeks run Monday to Sunday.
+    columns:
+      - {name: household_id, data_tests: [not_null]}
+      - {name: week_start_date, data_tests: [not_null]}
+      - {name: sales_value, description: What the retailer received. Revenue, not profit., data_tests: [not_null]}
+  - name: campaign_calendar
+    description: One row per campaign, with dates, recipients and complete weeks of prior data.
+    columns:
+      - {name: campaign_id, data_tests: [unique, not_null]}
+      - {name: recipients, data_tests: [not_null]}
+  - name: campaign_overlap
+    description: One row per ordered pair of campaigns that ran at the same time.
+    columns:
+      - {name: campaign_id, data_tests: [not_null]}
+      - {name: other_campaign_id, data_tests: [not_null]}
+  - name: household_campaign_exposure
+    description: One row per household per campaign, with the comparison group each household belongs to.
+    columns:
+      - {name: household_id, data_tests: [not_null]}
+      - name: analysis_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['clean_recipient', 'overlapped_recipient', 'clean_control', 'excluded_control']}
+  - name: coupon_cost
+    description: One row per recipient per campaign. coupon_disc is funded by manufacturers, coupon_match_disc by the retailer.
+    columns:
+      - {name: household_id, data_tests: [not_null]}
+      - {name: coupon_cost, data_tests: [not_null]}
+  - name: campaign_screen
+    description: One row per campaign, with each screening rule and the overall result.
+    columns:
+      - {name: campaign_id, data_tests: [unique, not_null]}
+      - {name: passes_screen, data_tests: [not_null]}
+  - name: household_weekly_department_spend
+    description: One row per household, week and department with a purchase.
+    columns:
+      - {name: household_id, data_tests: [not_null]}
+      - {name: department, data_tests: [not_null]}
+  - name: campaign_product_weekly_spend
+    description: One row per campaign, household and week with a purchase of that campaign's coupon products.
+    columns:
+      - {name: campaign_id, data_tests: [not_null]}
+      - {name: household_id, data_tests: [not_null]}

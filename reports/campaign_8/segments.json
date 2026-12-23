@@ -1,0 +1,219 @@
+{
+  "past spend: low (under $27)": {
+    "recipients": 155,
+    "others": 747,
+    "before_spend": [
+      22.561645161290325,
+      15.880651494868363
+    ],
+    "placebo_average": {
+      "estimate": 0.7966275467881273,
+      "low": -2.1283158200593624,
+      "high": 3.7666304978903864
+    },
+    "placebo_dates": 3,
+    "false_effects": 0.0,
+    "placebo_pass": true,
+    "lift": {
+      "estimate": 1.551577219271337,
+      "low": -1.3454184846086594,
+      "high": 4.500249006688244
+    },
+    "lift_percent": {
+      "estimate": 8.548911482022902,
+      "low": -5.528273246711587,
+      "high": 24.5410140403202
+    },
+    "strict": [
+      -2.2436784714444205,
+      5.3090817420138325
+    ],
+    "finding": false
+  },
+  "past spend: middle": {
+    "recipients": 159,
+    "others": 84,
+    "before_spend": [
+      37.92933962264151,
+      27.5540873015873
+    ],
+    "placebo_average": {
+      "estimate": 2.733149911271056,
+      "low": -2.870295758077837,
+      "high": 8.251414399378818
+    },
+    "placebo_dates": 3,
+    "false_effects": 0.0,
+    "placebo_pass": true,
+    "lift": {
+      "estimate": 3.4062070551491033,
+      "low": -3.0227060419631697,
+      "high": 9.922789838551676
+    },
+    "lift_percent": {
+      "estimate": 8.861135489993966,
+      "low": -10.990580944425558,
+      "high": 33.669841647293104
+    },
+    "strict": [
+      -5.617767205531322,
+      12.332710366192048
+    ],
+    "finding": false
+  },
+  "past spend: high ($52 and over)": {
+    "recipients": 158,
+    "others": 68,
+    "before_spend": [
+      81.02053797468355,
+      84.69426470588236
+    ],
+    "placebo_average": {
+      "estimate": 2.1324220563847263,
+      "low": -7.831168323753921,
+      "high": 11.917821019225592
+    },
+    "placebo_dates": 3,
+    "false_effects": 0.0,
+    "placebo_pass": true,
+    "lift": {
+      "estimate": -2.87071136049353,
+      "low": -13.679601680681783,
+      "high": 7.827327631004122
+    },
+    "lift_percent": {
+      "estimate": -3.7132244410664206,
+      "low": -15.9554101460069,
+      "high": 9.719313375830753
+    },
+    "strict": [
+      -16.78692579255963,
+      10.996815308595629
+    ],
+    "finding": false
+  },
+  "no kids": {
+    "recipients": 147,
+    "others": 97,
+    "before_spend": [
+      57.55141156462586,
+      40.56456185567011
+    ],
+    "placebo_average": {
+      "estimate": -0.6917824800024357,
+      "low": -6.422371897552889,
+      "high": 4.857524439912323
+    },
+    "placebo_dates": 7,
+    "false_effects": 0.0,
+    "placebo_pass": true,
+    "lift": {
+      "estimate": -0.8046991874805798,
+      "low": -7.385664243964093,
+      "high": 6.168619792791533
+    },
+    "lift_percent": {
+      "estimate": -2.9204947754850274,
+      "low": -14.891285918587593,
+      "high": 11.876583099614695
+    },
+    "strict": [
+      -9.854757433230116,
+      8.062888009281368
+    ],
+    "finding": false
+  },
+  "kids": {
+    "recipients": 79,
+    "others": 58,
+    "before_spend": [
+      58.394335443037974,
+      48.65681034482759
+    ],
+    "placebo_average": {
+      "estimate": 4.63717958482473,
+      "low": -2.9951579022694426,
+      "high": 12.875575312450023
+    },
+    "placebo_dates": 7,
+    "false_effects": 0.0,
+    "placebo_pass": true,
+    "lift": {
+      "estimate": -5.641328802145033,
+      "low": -16.89942319533913,
+      "high": 4.767126545945803
+    },
+    "lift_percent": {
+      "estimate": -10.294268850809885,
+      "low": -28.458670258452127,
+      "high": 8.759568831075224
+    },
+    "strict": [
+      -21.997382865890753,
+      9.618447059570638
+    ],
+    "finding": false
+  },
+  "income under $50K": {
+    "recipients": 122,
+    "others": 75,
+    "before_spend": [
+      52.77754098360656,
+      34.23043333333334
+    ],
+    "placebo_average": {
+      "estimate": 3.894493128441911,
+      "low": -1.9566873193957584,
+      "high": 9.967569731879466
+    },
+    "placebo_dates": 7,
+    "false_effects": 2.0,
+    "placebo_pass": false,
+    "lift": {
+      "estimate": -4.912753083528479,
+      "low": -13.12846967151202,
+      "high": 3.5614450751941313
+    },
+    "lift_percent": {
+      "estimate": -11.84039433629791,
+      "low": -27.72935080768318,
+      "high": 7.802935725066188
+    },
+    "strict": [
+      -15.36235451919689,
+      6.561287350592086
+    ],
+    "finding": false
+  },
+  "income $50K and over": {
+    "recipients": 104,
+    "others": 80,
+    "before_spend": [
+      63.791826923076925,
+      52.3696875
+    ],
+    "placebo_average": {
+      "estimate": -1.3342547215090081,
+      "low": -8.720618602489502,
+      "high": 5.9475399865640375
+    },
+    "placebo_dates": 7,
+    "false_effects": 0.0,
+    "placebo_pass": true,
+    "lift": {
+      "estimate": 0.09796771978022178,
+      "low": -8.455646610774338,
+      "high": 8.508116078005164
+    },
+    "lift_percent": {
+      "estimate": -0.7723964859829624,
+      "low": -13.718804473050964,
+      "high": 13.923920116249269
+    },
+    "strict": [
+      -10.79154394870786,
+      11.970676398220165
+    ],
+    "finding": false
+  }
+}

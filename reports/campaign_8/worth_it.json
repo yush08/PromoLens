@@ -1,0 +1,118 @@
+{
+  "recipients": 478,
+  "weeks": 7,
+  "manufacturer_coupons_per_household": 0.33924686192468617,
+  "retailer_match_per_household": 0.08263598326359832,
+  "lift_per_week": {
+    "estimate": 0.15704605709222363,
+    "low": -2.4880341993476525,
+    "high": 2.900343270137725
+  },
+  "adjusted_sd": 27.188060169389036,
+  "cases": [
+    {
+      "contact_cost": 0.5,
+      "margin": 0.15,
+      "break_even_lift_per_week": 0.5430862721657701,
+      "net_per_household": {
+        "estimate": -0.40534222582722373,
+        "low": -3.182676495089094,
+        "high": 2.4751198478705523
+      },
+      "households_per_arm": 39343
+    },
+    {
+      "contact_cost": 0.5,
+      "margin": 0.25,
+      "break_even_lift_per_week": 0.32112970711297073,
+      "net_per_household": {
+        "estimate": -0.2871463875363074,
+        "low": -4.916036836306091,
+        "high": 4.5136237352933195
+      },
+      "households_per_arm": 112523
+    },
+    {
+      "contact_cost": 0.5,
+      "margin": 0.35,
+      "break_even_lift_per_week": 0.22600546494748527,
+      "net_per_household": {
+        "estimate": -0.16895054924539105,
+        "low": -6.649397177523088,
+        "high": 6.552127622716086
+      },
+      "households_per_arm": 227176
+    },
+    {
+      "contact_cost": 1.0,
+      "margin": 0.15,
+      "break_even_lift_per_week": 1.0192767483562464,
+      "net_per_household": {
+        "estimate": -0.9053422258272238,
+        "low": -3.682676495089094,
+        "high": 1.9751198478705523
+      },
+      "households_per_arm": 11170
+    },
+    {
+      "contact_cost": 1.0,
+      "margin": 0.25,
+      "break_even_lift_per_week": 0.6068439928272564,
+      "net_per_household": {
+        "estimate": -0.7871463875363074,
+        "low": -5.416036836306091,
+        "high": 4.0136237352933195
+      },
+      "households_per_arm": 31510
+    },
+    {
+      "contact_cost": 1.0,
+      "margin": 0.35,
+      "break_even_lift_per_week": 0.43008709760054653,
+      "net_per_household": {
+        "estimate": -0.6689505492453911,
+        "low": -7.149397177523088,
+        "high": 6.052127622716086
+      },
+      "households_per_arm": 62732
+    },
+    {
+      "contact_cost": 2.0,
+      "margin": 0.15,
+      "break_even_lift_per_week": 1.9716577007371987,
+      "net_per_household": {
+        "estimate": -1.9053422258272237,
+        "low": -4.682676495089094,
+        "high": 0.9751198478705523
+      },
+      "households_per_arm": 2985
+    },
+    {
+      "contact_cost": 2.0,
+      "margin": 0.25,
+      "break_even_lift_per_week": 1.1782725642558278,
+      "net_per_household": {
+        "estimate": -1.7871463875363074,
+        "low": -6.416036836306091,
+        "high": 3.0136237352933195
+      },
+      "households_per_arm": 8359
+    },
+    {
+      "contact_cost": 2.0,
+      "margin": 0.35,
+      "break_even_lift_per_week": 0.838250362906669,
+      "net_per_household": {
+        "estimate": -1.668950549245391,
+        "low": -8.149397177523088,
+        "high": 5.052127622716086
+      },
+      "households_per_arm": 16514
+    }
+  ],
+  "households_per_arm_by_effect": {
+    "1": 11604,
+    "2": 2901,
+    "3": 1290
+  }
+}

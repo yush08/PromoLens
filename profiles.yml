@@ -1,0 +1,7 @@
+promolens:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/promolens.duckdb
+      threads: 4

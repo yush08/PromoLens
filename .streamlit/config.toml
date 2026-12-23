@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#1c5cab"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5fa"
+textColor = "#14202e"
+borderColor = "#d5dde7"
+baseRadius = "6px"
+headingFontSizes = ["2rem", "1.75rem", "1.2rem"]
+headingFontWeights = [700, 650, 600]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 600
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

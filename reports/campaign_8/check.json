@@ -1,0 +1,256 @@
+{
+  "campaign": 8,
+  "placebo": {
+    "headline: no recent campaign": {
+      "counts": {
+        "recipients": 484,
+        "recipients_used": 484,
+        "controls": 1019,
+        "controls_used": 420
+      },
+      "outcomes": {
+        "whole basket": {
+          "estimate": 2.148879706152432,
+          "low": -1.1515555268595046,
+          "high": 7.930342056932968
+        },
+        "whole basket without fuel": {
+          "estimate": 3.0748679981634526,
+          "low": -0.029350368131045777,
+          "high": 8.30474176423324
+        },
+        "coupon products": {
+          "estimate": 1.8216904843893478,
+          "low": 0.442442639689044,
+          "high": 3.9668454167771725
+        }
+      },
+      "smd": {
+        "weekly spend": -0.01820841545971662,
+        "weekly spend, last 4 weeks": -0.02303523037350349,
+        "trips per week": 0.010047658335067593,
+        "share of weeks with a trip": -0.015426639256992981,
+        "coupon-product spend": 0.012164990202775464,
+        "grocery share": 0.048618475687294334,
+        "drug gm share": -0.050756169948080486,
+        "produce share": 0.023420441136834863,
+        "meat share": -0.09448914083125745,
+        "meat-pckgd share": 0.03299647890806015,
+        "fuel share": 0.02626040180915198
+      },
+      "smd_before": {
+        "weekly spend": 0.8777745294155989,
+        "weekly spend, last 4 weeks": 0.7131139651398781,
+        "trips per week": 0.8090194483679649,
+        "share of weeks with a trip": 1.4563967094151216,
+        "coupon-product spend": 0.9119577416634208,
+        "grocery share": 0.09965299214228714,
+        "drug gm share": -0.18131825445306332,
+        "produce share": -0.012890596096606687,
+        "meat share": 0.11769789246992089,
+        "meat-pckgd share": 0.1255655437013228,
+        "fuel share": 0.03850703183964979
+      }
+    },
+    "all clean households": {
+      "counts": {
+        "recipients": 767,
+        "recipients_used": 767,
+        "controls": 1118,
+        "controls_used": 503
+      },
+      "outcomes": {
+        "whole basket": {
+          "estimate": 3.79054903665073,
+          "low": -0.9505801748936897,
+          "high": 8.221333614008401
+        },
+        "whole basket without fuel": {
+          "estimate": 4.468578154425613,
+          "low": 0.37394726024916997,
+          "high": 8.703720157902366
+        },
+        "coupon products": {
+          "estimate": 2.2073187382297546,
+          "low": 0.4752918064538575,
+          "high": 3.992578724829784
+        }
+      },
+      "smd": {
+        "weekly spend": -0.019394360266624562,
+        "weekly spend, last 4 weeks": -0.03161423001494878,
+        "trips per week": 0.0006766951581154596,
+        "share of weeks with a trip": -0.019725866094284145,
+        "coupon-product spend": -0.015128709693735701,
+        "grocery share": 0.04641932656841784,
+        "drug gm share": -0.03565229356028915,
+        "produce share": 0.03148431549583092,
+        "meat share": -0.029706451658191448,
+        "meat-pckgd share": 0.013127338052936442,
+        "fuel share": -0.02339053133126151
+      },
+      "smd_before": {
+        "weekly spend": 0.9689337457011528,
+        "weekly spend, last 4 weeks": 0.7972083509918275,
+        "trips per week": 0.8709529162891838,
+        "share of weeks with a trip": 1.5328797631771334,
+        "coupon-product spend": 0.9591390663364694,
+        "grocery share": 0.04845243082870739,
+        "drug gm share": -0.10171687091944465,
+        "produce share": -0.010204553776649593,
+        "meat share": 0.078894125512065,
+        "meat-pckgd share": 0.0813697306225985,
+        "fuel share": 0.10915194525540539
+      }
+    },
+    "overlapping campaigns left in": {
+      "counts": {
+        "recipients": 1075,
+        "recipients_used": 1075,
+        "controls": 1183,
+        "controls_used": 604
+      },
+      "outcomes": {
+        "whole basket": {
+          "estimate": 3.5545888888888877,
+          "low": -1.944044097032758,
+          "high": 7.008427131782944
+        },
+        "whole basket without fuel": {
+          "estimate": 4.069688888888889,
+          "low": -1.0151463888888923,
+          "high": 6.980218598191214
+        },
+        "coupon products": {
+          "estimate": 1.9278842377260976,
+          "low": -0.03548687338501382,
+          "high": 3.303824431524547
+        }
+      },
+      "smd": {
+        "weekly spend": -0.03390972931433405,
+        "weekly spend, last 4 weeks": -0.03461151868184694,
+        "trips per week": -0.011527738027798386,
+        "share of weeks with a trip": -0.007961150814220401,
+        "coupon-product spend": -0.06137090732657463,
+        "grocery share": 0.04386259741493294,
+        "drug gm share": -0.02585381813202945,
+        "produce share": 0.04508836858060087,
+        "meat share": -0.07065850847078983,
+        "meat-pckgd share": -0.017444166358887344,
+        "fuel share": -0.02827023539015049
+      },
+      "smd_before": {
+        "weekly spend": 1.0023924494245366,
+        "weekly spend, last 4 weeks": 0.8389591508519998,
+        "trips per week": 0.8848673173804167,
+        "share of weeks with a trip": 1.5736931276225745,
+        "coupon-product spend": 0.9771014988932386,
+        "grocery share": 0.04684411968813101,
+        "drug gm share": -0.08266435734684004,
+        "produce share": 0.00989006737743746,
+        "meat share": 0.03440798554686009,
+        "meat-pckgd share": 0.032918102656633266,
+        "fuel share": 0.10923723194702016
+      }
+    },
+    "headline sample, overlap weights": {
+      "counts": {
+        "recipients": 484,
+        "recipients_used": 484,
+        "controls": 1019,
+        "controls_used": 1019
+      },
+      "outcomes": {
+        "whole basket": {
+          "estimate": 3.916635620560969,
+          "low": 0.7734053553659748,
+          "high": 7.042707762954594
+        },
+        "whole basket without fuel": {
+          "estimate": 4.476308680276778,
+          "low": 1.5383260888707662,
+          "high": 7.329789396636259
+        },
+        "coupon products": {
+          "estimate": 2.0025223015889506,
+          "low": 0.8244956146406011,
+          "high": 3.1548618127306667
+        }
+      },
+      "smd": {
+        "weekly spend": -0.15309462307766467,
+        "weekly spend, last 4 weeks": -0.15784630838266864,
+        "trips per week": -0.058773004081189135,
+        "share of weeks with a trip": 0.007248224839434992,
+        "coupon-product spend": -0.09904873562452127,
+        "grocery share": 0.000604024719999953,
+        "drug gm share": 3.336799607319433e-05,
+        "produce share": 0.0002777268829226008,
+        "meat share": 0.00018917878499881248,
+        "meat-pckgd share": 0.0009410876964342757,
+        "fuel share": 0.00037371986564575994
+      },
+      "smd_before": {
+        "weekly spend": 0.8777745294155989,
+        "weekly spend, last 4 weeks": 0.7131139651398781,
+        "trips per week": 0.8090194483679649,
+        "share of weeks with a trip": 1.4563967094151216,
+        "coupon-product spend": 0.9119577416634208,
+        "grocery share": 0.09965299214228714,
+        "drug gm share": -0.18131825445306332,
+        "produce share": -0.012890596096606687,
+        "meat share": 0.11769789246992089,
+        "meat-pckgd share": 0.1255655437013228,
+        "fuel share": 0.03850703183964979
+      }
+    }
+  },
+  "balance": {
+    "headline: no recent campaign": {
+      "weekly spend": -0.05490276509543323,
+      "weekly spend, last 4 weeks": -0.08021534335238029,
+      "trips per week": -0.10434186588055382,
+      "share of weeks with a trip": -0.03460845544624243,
+      "coupon-product spend": 0.029515148788870873,
+      "grocery share": 0.03333382882406503,
+      "drug gm share": -0.03263598973716879,
+      "produce share": 0.004295458705218468,
+      "meat share": 0.005005411666660683,
+      "meat-pckgd share": 0.043636016445697964,
+      "fuel share": -0.01119249231505938
+    },
+    "all clean households": {
+      "weekly spend": 0.0034221249761360872,
+      "weekly spend, last 4 weeks": -0.03684045832184254,
+      "trips per week": -0.15014577424379952,
+      "share of weeks with a trip": -0.013680685682938426,
+      "coupon-product spend": 0.07140536687112807,
+      "grocery share": 0.052328309172548465,
+      "drug gm share": -0.08752236796107964,
+      "produce share": 0.06905743219340606,
+      "meat share": -0.026541924670174608,
+      "meat-pckgd share": 0.0031233690525080617,
+      "fuel share": 0.02730228358489657
+    },
+    "overlapping campaigns left in": {
+      "weekly spend": 0.013618426779984,
+      "weekly spend, last 4 weeks": -0.02400308828989452,
+      "trips per week": -0.08832207934221846,
+      "share of weeks with a trip": -0.022705059648083725,
+      "coupon-product spend": 0.036031234762191604,
+      "grocery share": -0.014981397482244488,
+      "drug gm share": -0.02913758262289621,
+      "produce share": 0.017548527326598052,
+      "meat share": -0.004422497545061455,
+      "meat-pckgd share": 0.02237579425798014,
+      "fuel share": 0.030903590500969556
+    }
+  },
+  "verdict": {
+    "balance_pass": false,
+    "worst_smd": 0.10434186588055382,
+    "placebo_pass": false,
+    "pass": false
+  }
+}

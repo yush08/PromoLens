@@ -1,0 +1,61 @@
+version: 2
+models:
+  - name: stg_transactions
+    description: One row per product per basket.
+    columns:
+      - {name: household_id, data_tests: [not_null]}
+      - {name: basket_id, data_tests: [not_null]}
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_products'), field: product_id}
+              config: # 4,836 raw rows have no product record; fail if that grows
+                error_if: ">4836"
+                warn_if: ">4836"
+      - {name: transaction_date, data_tests: [not_null]}
+      - {name: week_number, data_tests: [not_null]}
+      - {name: sales_value, data_tests: [not_null]}
+      - {name: coupon_disc, data_tests: [not_null]}
+      - {name: coupon_match_disc, data_tests: [not_null]}
+  - name: stg_products
+    columns:
+      - {name: product_id, data_tests: [unique, not_null]}
+  - name: stg_promotions
+    description: Display and mailer placement by product, store and week. Not used until the panel demand work.
+    columns:
+      - {name: product_id, data_tests: [not_null]}
+      - {name: week_number, data_tests: [not_null]}
+  - name: stg_demographics
+    description: Only 801 of 2,469 households.
+    columns:
+      - {name: household_id, data_tests: [unique, not_null]}
+  - name: stg_campaigns
+    description: One row per household per campaign received.
+    columns:
+      - name: campaign_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_campaign_descriptions'), field: campaign_id}
+      - {name: household_id, data_tests: [not_null]}
+  - name: stg_campaign_descriptions
+    columns:
+      - {name: campaign_id, data_tests: [unique, not_null]}
+      - name: campaign_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['A', 'B', 'C']}
+      - {name: start_date, data_tests: [not_null]}
+      - {name: end_date, data_tests: [not_null]}
+  - name: stg_coupons
+    columns:
+      - {name: product_id, data_tests: [not_null]}
+      - name: campaign_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_campaign_descriptions'), field: campaign_id}
+  - name: stg_coupon_redemptions
+    columns:
+      - {name: household_id, data_tests: [not_null]}
+      - {name: redemption_date, data_tests: [not_null]}

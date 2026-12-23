@@ -1,0 +1,156 @@
+{
+  "simulations": 2000,
+  "responders": 0.25,
+  "results": [
+    {
+      "planted": 0,
+      "unmatched": {
+        "average": 0.023928479543054465,
+        "low": -3.5634489454605602,
+        "high": 3.719403541631658,
+        "contains_truth": 0.876,
+        "detected": 0.0535,
+        "false_alarm_any": 0.124
+      },
+      "matched": {
+        "average": 5.457596525187355,
+        "low": -1.4521502248197515,
+        "high": 12.398893407830899,
+        "detected": 0.346
+      }
+    },
+    {
+      "planted": 1,
+      "unmatched": {
+        "average": 1.0239284795430543,
+        "low": -2.56344894546056,
+        "high": 4.7194035416316575,
+        "contains_truth": 0.877,
+        "detected": 0.1405,
+        "false_alarm_any": 0.158
+      },
+      "matched": {
+        "average": 6.457145407487425,
+        "low": -0.4521704330234118,
+        "high": 13.398893407830899,
+        "detected": 0.445
+      }
+    },
+    {
+      "planted": 2,
+      "unmatched": {
+        "average": 2.0239284795430543,
+        "low": -1.56344894546056,
+        "high": 5.7194035416316575,
+        "contains_truth": 0.881,
+        "detected": 0.3035,
+        "false_alarm_any": 0.3055
+      },
+      "matched": {
+        "average": 7.456694289787494,
+        "low": 0.5478295669765878,
+        "high": 14.398893407830899,
+        "detected": 0.56
+      }
+    },
+    {
+      "planted": 3,
+      "unmatched": {
+        "average": 3.0239284795430548,
+        "low": -0.5634489454605597,
+        "high": 6.719403541631657,
+        "contains_truth": 0.889,
+        "detected": 0.5035,
+        "false_alarm_any": 0.504
+      },
+      "matched": {
+        "average": 8.456243172087563,
+        "low": 1.5478295669765882,
+        "high": 15.398893407830899,
+        "detected": 0.67
+      }
+    },
+    {
+      "planted": 4,
+      "unmatched": {
+        "average": 4.023928479543054,
+        "low": 0.43655105453944015,
+        "high": 7.7194035416316575,
+        "contains_truth": 0.8955,
+        "detected": 0.702,
+        "false_alarm_any": 0.702
+      },
+      "matched": {
+        "average": 9.455792054387631,
+        "low": 2.5478295669765876,
+        "high": 16.3988934078309,
+        "detected": 0.767
+      }
+    },
+    {
+      "planted": 5,
+      "unmatched": {
+        "average": 5.023928479543054,
+        "low": 1.43655105453944,
+        "high": 8.719403541631657,
+        "contains_truth": 0.9,
+        "detected": 0.8515,
+        "false_alarm_any": 0.8515
+      },
+      "matched": {
+        "average": 10.455340936687703,
+        "low": 3.5478295669765885,
+        "high": 17.3988934078309,
+        "detected": 0.843
+      }
+    },
+    {
+      "planted": 6,
+      "unmatched": {
+        "average": 6.023928479543054,
+        "low": 2.43655105453944,
+        "high": 9.719403541631655,
+        "contains_truth": 0.908,
+        "detected": 0.937,
+        "false_alarm_any": 0.937
+      },
+      "matched": {
+        "average": 11.454889818987771,
+        "low": 4.5478295669765885,
+        "high": 18.3988934078309,
+        "detected": 0.899
+      }
+    },
+    {
+      "planted": 8,
+      "unmatched": {
+        "average": 8.023928479543054,
+        "low": 4.43655105453944,
+        "high": 11.719403541631655,
+        "contains_truth": 0.9215,
+        "detected": 0.998,
+        "false_alarm_any": 0.998
+      },
+      "matched": {
+        "average": 13.45398758358791,
+        "low": 6.5478295669765885,
+        "high": 20.398893407830904,
+        "detected": 0.969
+      }
+    }
+  ],
+  "rules": {
+    "average_within_50_cents": true,
+    "contains_truth_90_percent": false,
+    "false_alarms_10_percent": false
+  },
+  "noise": {
+    "typical_standard_error": 1.5018901717863178,
+    "spread_of_gaps_between_dates": 1.308335864175371,
+    "widen_by": 1.2563105454694055,
+    "widened_real_interval": [
+      -3.165996162686112,
+      3.6034792751981173
+    ]
+  }
+}

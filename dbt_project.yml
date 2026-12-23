@@ -1,0 +1,22 @@
+name: promolens
+version: "1.0.0"
+config-version: 2
+profile: promolens
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets: ["target"]
+
+vars:
+  # Campaign screen (models/marts/campaign_screen.sql)
+  min_history_weeks: 8      # complete weeks of data before the start
+  min_recipients: 100
+  min_clean_controls: 500   # active non-recipients with no overlapping campaign
+  max_overlap_share: 0.5    # recipients who also got an overlapping campaign
+
+models:
+  promolens:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
