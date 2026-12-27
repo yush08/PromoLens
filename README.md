@@ -1,5 +1,7 @@
 # PromoLens
 
+[![tests](https://github.com/yush08/PromoLens/actions/workflows/tests.yml/badge.svg)](https://github.com/yush08/PromoLens/actions/workflows/tests.yml)
+
 Which grocery campaigns were worth running, and who should get the next one?
 
 PromoLens estimates campaign lift when campaigns were **not** randomized. The retailer chose
@@ -7,6 +9,8 @@ who received each one, so every comparison is tested at fake start dates before 
 
 **The recommendation:** don't repeat campaign 8 on the current evidence. Run the next campaign with a
 randomized holdout group. [Why, and how big a test](docs/recommendation.md).
+
+![The app's verdict on campaign 8: no detectable effect on spending](docs/images/app.png)
 
 ## Results
 
@@ -79,7 +83,7 @@ python app_tests/test_engine.py
 ```
 
 The build creates `data/promolens.duckdb` and runs every dbt test. The dropped matching method is in
-`analysis/lift.py`.
+`analysis/lift.py`. GitHub runs the data build and all three test files on every push.
 
 ## Models
 
