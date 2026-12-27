@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 from engine import DataProblem, analyze, clean_ids, guess_date_order, parse_dates, prepare  # noqa: E402
 from profit import break_even_lift, households_per_arm, net_profit  # noqa: E402
-from ui import interval_chart, money, profit_result, verdict_panel, weekly_chart  # noqa: E402
+from ui import card, gauge, interval_chart, money, overview, profit_result  # noqa: E402
 
+IN_BROWSER = sys.platform == "emscripten"  # the GitHub Pages version, see index.html
 GROUPS = ("Recipients", "Other customers")
 ORDERS = {"year": "Year first (2025-03-31)", "day": "Day first (31/03/2025)", "month": "Month first (03/31/2025)"}
 REASONS = {
@@ -93,13 +94,17 @@ def inputs():
         st.caption("An invented shop with 1,600 customers. A lift averaging about \\$6 per recipient per week was planted, so you can see whether it’s found.")
         buys, got = ROOT / "samples/purchases.csv", ROOT / "samples/recipients.csv"
         a, b = st.columns(2)
-        a.download_button("Download sample purchases", buys.read_bytes(), "purchases.csv", "text/csv")
-        b.download_button("Download sample recipients", got.read_bytes(), "recipients.csv", "text/csv")
+        for where, name in ((a, "purchases"), (b, "recipients")):
+            if IN_BROWSER:  # download buttons need a server
+                where.link_button(f"Download sample {name}", f"samples/{name}.csv")
+            else:
+                where.download_button(f"Download sample {name}", (ROOT / f"samples/{name}.csv").read_bytes(), f"{name}.csv", "text/csv")
     else:
         a, b = st.columns(2, gap="large")
         buys = a.file_uploader("Purchases CSV", type="csv", help="One row per purchase: customer ID, date and amount paid. Include customers who didn’t get the campaign.")
         got = b.file_uploader("Campaign recipients CSV", type="csv", help="One row per customer who got the campaign.")
-        st.caption("Files are read in memory by the computer running this app, and the app doesn’t save them.")
+        st.caption("Your files stay in your browser. They are never uploaded." if IN_BROWSER else
+                   "Files are read in memory by the computer running this app, and the app doesn’t save them.")
         if not (buys and got):
             return None
     sales, people = read_csv(buys), read_csv(got)
@@ -134,33 +139,37 @@ def inputs():
 
 
 def show_trust(report, cur):
-    st.subheader("What happens when there is no campaign?")
-    st.write("The same method, run at fake start dates. It should find about zero each time.")
     placebo = report["placebo"]["money"]
-    rows = [{"name": f"Fake start, {-int(w)} weeks early", "kind": "other", **r} for w, r in placebo["dates"].items()]
-    rows.append({"name": "Average of fake starts", "kind": "other", **placebo["average"]})
-    if report["pass"]:
-        rows.append({"name": "Real campaign", "kind": "real", **report["lift"]["money"]})
-    st.altair_chart(interval_chart(rows, f"Change in weekly spend vs other customers ({cur}, 95% interval)", cur), width="stretch")
-    st.subheader("Weekly spend in each group")
-    st.altair_chart(weekly_chart(report["weekly"], (0, report["campaign_weeks"] - 1) if report["pass"] else None, GROUPS, "Weeks from the campaign’s start", cur), width="stretch")
-    st.caption("Shaded: campaign weeks. The method compares changes, not levels." if report["pass"] else "Campaign weeks are left out, because no lift is reported when the check fails.")
-    with st.expander("Weekly figures"):
-        st.dataframe(pd.DataFrame(report["weekly"]).round(2), hide_index=True, width="stretch")
+    with card("card_check"):
+        st.subheader("What happens when there is no campaign?")
+        st.write("The same method, run at fake start dates. It should find about zero each time.")
+        rows = [{"name": f"Fake start, {-int(w)} weeks early", "kind": "other", **r} for w, r in placebo["dates"].items()]
+        rows.append({"name": "Average of fake starts", "kind": "other", **placebo["average"]})
+        if report["pass"]:
+            rows.append({"name": "Real campaign", "kind": "real", **report["lift"]["money"]})
+        st.altair_chart(interval_chart(rows, f"Change in weekly spend vs other customers ({cur}, 95% interval)", cur), width="stretch")
+        if report["pass"]:
+            st.caption("The method compares changes, not levels.")
+        with st.expander("Weekly figures"):
+            st.dataframe(pd.DataFrame(report["weekly"]).round(2), hide_index=True, width="stretch")
 
 
 def show_profit(report, cur):
-    st.subheader("Set your own cost and margin")
-    controls, results = st.columns([2, 3], gap="large")
-    with controls:
+    controls, dial, results = st.columns([3, 3, 4], gap="small")
+    with controls, card("card_costs"):
+        st.subheader("Set your own cost and margin")
         contact = st.number_input(f"Cost to reach one customer ({cur})", 0.0, value=1.0, step=0.1)
         discount = st.number_input(f"Average discount used per recipient ({cur})", 0.0, value=0.0, step=0.1, help="Only what your shop paid for. Leave at 0 if there was none.")
         margin = st.number_input("Profit margin (%)", 1, 100, 25) / 100
     weeks, lift = report["campaign_weeks"], report["lift"]["money"]
+    needed = break_even_lift(weeks, margin, contact, discount)
     net = {k: net_profit(lift[k], weeks, margin, contact, discount) for k in ("estimate", "low", "high")}
-    with results:
+    with dial, card("card_gauge"):
+        st.subheader("Progress to break-even")
+        gauge(lift["estimate"], needed, cur)
+    with results, card("card_profit"):
         a, b = st.columns(2)
-        a.metric("Weekly lift needed to break even", money(break_even_lift(weeks, margin, contact, discount), cur))
+        a.metric("Weekly lift needed", money(needed, cur))
         b.metric("Weekly lift measured", money(lift["estimate"], cur))
         st.metric("Best estimate of profit per recipient", money(net["estimate"], cur))
         profit_result(net, cur, "recipient")
@@ -168,14 +177,15 @@ def show_profit(report, cur):
 
 
 def show_next(report, cur):
-    st.subheader("Get a firmer answer next time")
-    st.write("Pick customers as usual, then hold back a random half. The two halves can then be compared directly.")
-    left, right = st.columns([2, 3], gap="large")
-    start = max(round(report["usual_spend"] * 0.05, 2), 0.01)
-    effect = left.number_input(f"Smallest weekly lift worth detecting ({cur})", 0.01, value=start)
-    left.caption("Starts at 5% of what recipients usually spend.")
-    right.metric("Customers needed in each half", f"{max(2, households_per_arm(report['adjusted_sd'], effect)):,}")
-    right.caption(f"For 80% power, 5% significance and a {report['campaign_weeks']}-week campaign.")
+    with card("card_note"):
+        st.subheader("Get a firmer answer next time")
+        st.write("Pick customers as usual, then hold back a random half. The two halves can then be compared directly.")
+        left, right = st.columns([2, 3], gap="large")
+        start = max(round(report["usual_spend"] * 0.05, 2), 0.01)
+        effect = left.number_input(f"Smallest weekly lift worth detecting ({cur})", 0.01, value=start)
+        left.caption("Starts at 5% of what recipients usually spend.")
+        right.metric("Customers needed in each half", f"{max(2, households_per_arm(report['adjusted_sd'], effect)):,}")
+        right.caption(f"For 80% power, 5% significance and a {report['campaign_weeks']}-week campaign.")
 
 
 def show(report, cur):
@@ -192,8 +202,8 @@ def show(report, cur):
         r = report["placebo"]["money"]["average"]
         title, body = "No answer: the check failed", f"{REASONS[report['reason']]} **No lift is claimed.**"
         label = "False change found before the campaign, on average, with its 95% interval"
-    verdict_panel(title, body, label, r, report["pass"], cur)
-    st.caption(f"{report['recipients']:,} recipients compared with {report['others']:,} other customers. All bought something in the 8 weeks before the campaign.")
+    overview(title, body, label, r, report, (0, report["campaign_weeks"] - 1), cur, GROUPS, "Weeks from the campaign’s start", "customer")
+    st.caption("Everyone compared bought something in the 8 weeks before the campaign.")
     if report["notes"]:
         with st.expander(f"Notes about your data ({len(report['notes'])})", expanded=True):
             st.markdown("\n".join(f"- {n}" for n in report["notes"]))

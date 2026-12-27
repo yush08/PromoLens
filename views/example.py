@@ -3,14 +3,13 @@ import json
 import sys
 from pathlib import Path
 
-import altair as alt
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 from profit import break_even_lift, households_per_arm, net_profit  # noqa: E402
-from ui import BLUE, interval, interval_chart, money, profit_result, verdict_panel, weekly_chart  # noqa: E402
+from ui import card, detection_bars, gauge, interval_chart, money, overview, profit_result  # noqa: E402
 
 CAMPAIGNS = {
     8: ("A, personalized coupons", "May 8 to June 25, 2017"),
@@ -28,83 +27,77 @@ def load(campaign, name):
     return json.loads(path.read_text()) if path.exists() else None
 
 
-def detection_chart(planted):
-    data = pd.DataFrame([{"lift": r["planted"], "found": r["unmatched"]["detected"]} for r in planted["results"]])
-    return alt.Chart(data).mark_line(color=BLUE, strokeWidth=2, point=alt.OverlayMarkDef(size=70, color=BLUE)).encode(
-        x=alt.X("lift:Q", title="True lift ($ per household per week)", axis=alt.Axis(grid=False, tickMinStep=1)),
-        y=alt.Y("found:Q", title="Chance of detecting it", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 1])),
-        tooltip=[alt.Tooltip("lift:Q", title="True lift ($)"), alt.Tooltip("found:Q", title="Detected", format=".0%")],
-    ).properties(height=280)
-
-
 def show_check(report):
     placebo = report["placebo"]["whole basket, dollars"]
-    st.subheader("What happens when there is no campaign?")
-    st.write("The same method, run at fake start dates. It should find about zero each time.")
-    rows = [{"name": f"Fake start, week {w}", "kind": "other", **r} for w, r in placebo["dates"].items()]
-    rows.append({"name": "Average of fake starts", "kind": "other", **placebo["average"]})
-    if report["pass"]:
-        rows.append({"name": "Real campaign", "kind": "real", **report["lift"]["whole basket, dollars"]})
-    st.altair_chart(interval_chart(rows, "Change in weekly spend vs other households ($, 95% interval)"), width="stretch")
-
-    st.subheader("Weekly spend in each group")
-    st.altair_chart(weekly_chart(report["weekly"], report["campaign_weeks"] if report["pass"] else None), width="stretch")
-    if report["pass"]:
-        st.caption("Shaded: campaign weeks. Recipients spend more to begin with, so the method compares changes, not levels.")
-    else:
-        st.caption("Campaign weeks are left out, because they are not analyzed when the check fails.")
-    with st.expander("Weekly figures"):
-        st.dataframe(pd.DataFrame(report["weekly"]).round(2), hide_index=True, width="stretch")
+    with card("card_check"):
+        st.subheader("What happens when there is no campaign?")
+        st.write("The same method, run at fake start dates. It should find about zero each time.")
+        rows = [{"name": f"Fake start, week {w}", "kind": "other", **r} for w, r in placebo["dates"].items()]
+        rows.append({"name": "Average of fake starts", "kind": "other", **placebo["average"]})
+        if report["pass"]:
+            rows.append({"name": "Real campaign", "kind": "real", **report["lift"]["whole basket, dollars"]})
+        st.altair_chart(interval_chart(rows, "Change in weekly spend vs other households ($, 95% interval)"), width="stretch")
+        if report["pass"]:
+            st.caption("Recipients spend more to begin with, so the method compares changes, not levels.")
+        with st.expander("Weekly figures"):
+            st.dataframe(pd.DataFrame(report["weekly"]).round(2), hide_index=True, width="stretch")
 
 
 def show_segments(segments):
-    st.subheader("No group shows a lift")
-    st.write("Seven groups were chosen before looking at results. Every range includes zero.")
     ok = {k: v for k, v in segments.items() if v["placebo_pass"]}
-    st.altair_chart(interval_chart(
-        [{"name": k[0].upper() + k[1:], "kind": "real", **v["lift"]} for k, v in ok.items()],
-        "Lift per household per week ($, 95% interval)"), width="stretch")
-    table = pd.DataFrame([{
-        "Segment": k[0].upper() + k[1:], "Recipients": v["recipients"], "Other households": v["others"],
-        "Check": "Pass" if v["placebo_pass"] else "Fail",
-        "Lift per week": f"{v['lift']['estimate']:.2f}" if v["placebo_pass"] else "Not used",
-        "95% interval": f"{v['lift']['low']:.2f} to {v['lift']['high']:.2f}" if v["placebo_pass"] else "Not used",
-    } for k, v in segments.items()])
-    st.dataframe(table, hide_index=True, width="stretch")
-    st.caption("Most segments are too small to settle: “no lift found” is not the same as “no lift”.")
+    with card("card_segments"):
+        st.subheader("No group shows a lift")
+        st.write("Seven groups were chosen before looking at results. Every range includes zero.")
+        st.altair_chart(interval_chart(
+            [{"name": k[0].upper() + k[1:], "kind": "real", **v["lift"]} for k, v in ok.items()],
+            "Lift per household per week ($, 95% interval)"), width="stretch")
+        table = pd.DataFrame([{
+            "Segment": k[0].upper() + k[1:], "Recipients": v["recipients"], "Other households": v["others"],
+            "Check": "Pass" if v["placebo_pass"] else "Fail",
+            "Lift per week": f"{v['lift']['estimate']:.2f}" if v["placebo_pass"] else "Not used",
+            "95% interval": f"{v['lift']['low']:.2f} to {v['lift']['high']:.2f}" if v["placebo_pass"] else "Not used",
+        } for k, v in segments.items()])
+        st.dataframe(table, hide_index=True, width="stretch")
+        st.caption("Most segments are too small to settle: “no lift found” is not the same as “no lift”.")
 
 
 def show_profit(worth):
-    st.subheader("Set your own cost and margin")
-    st.write("The data has neither, so the starting values are only examples.")
-    controls, results = st.columns([2, 3], gap="large")
-    with controls:
+    controls, dial, results = st.columns([3, 3, 4], gap="small")
+    with controls, card("card_costs"):
+        st.subheader("Set your own cost and margin")
+        st.write("The data has neither, so the starting values are only examples.")
         contact = st.slider("Cost to reach one household ($)", 0.10, 5.00, 1.00, 0.10, format="$%.2f")
         margin = st.slider("Profit margin (%)", 5, 60, 25, 1, format="%d%%") / 100
     match, weeks, lift = worth["retailer_match_per_household"], worth["weeks"], worth["lift_per_week"]
     needed = break_even_lift(weeks, margin, contact, match)
     net = {k: net_profit(lift[k], weeks, margin, contact, match) for k in ("estimate", "low", "high")}
-    with results:
+    with dial, card("card_gauge"):
+        st.subheader("Progress to break-even")
+        gauge(lift["estimate"], needed)
+    with results, card("card_profit"):
         a, b = st.columns(2)
-        a.metric("Weekly lift needed to break even", money(needed))
+        a.metric("Weekly lift needed", money(needed))
         b.metric("Weekly lift measured", money(lift["estimate"]))
         st.metric("Best estimate of profit per household", money(net["estimate"]))
         profit_result(net)
 
 
 def show_next(worth, planted):
-    st.subheader("Run the next campaign with a randomized holdout")
-    st.write("Pick households as usual, then hold back a random half. The two halves can then be compared directly.")
-    left, right = st.columns([2, 3], gap="large")
-    effect = left.slider("Smallest weekly lift worth detecting ($)", 0.25, 5.00, 1.00, 0.25, format="$%.2f")
-    right.metric("Households needed in each half", f"{households_per_arm(worth['adjusted_sd'], effect):,}")
-    right.caption(f"For 80% power, 5% significance and a {worth['weeks']}-week campaign. This panel has 2,469 households in total.")
+    left, right = st.columns([2, 3], gap="small")
+    with left, card("card_note"):
+        st.subheader("Run the next campaign with a randomized holdout")
+        st.write("Pick households as usual, then hold back a random half. The two halves can then be compared directly.")
+        effect = st.slider("Smallest weekly lift worth detecting ($)", 0.25, 5.00, 1.00, 0.25, format="$%.2f")
+        st.metric("Households needed in each half", f"{households_per_arm(worth['adjusted_sd'], effect):,}")
+        st.caption(f"For 80% power, 5% significance and a {worth['weeks']}-week campaign. This panel has 2,469 households in total.")
     if planted:
-        st.subheader("Why this data can’t answer it alone")
-        found = {r["planted"]: r["unmatched"]["detected"] for r in planted["results"]}
-        st.write(f"In {planted['simulations']:,} simulated campaigns with a known lift added, this method caught a "
-                 f"\\$5 lift {found[5]:.0%} of the time, but a \\$3 lift only {found[3]:.0%}.")
-        st.altair_chart(detection_chart(planted), width="stretch")
+        with right, card("card_detect"):
+            st.subheader("Why this data can’t answer it alone")
+            found = {r["planted"]: r["unmatched"]["detected"] for r in planted["results"]}
+            st.write(f"In {planted['simulations']:,} simulated campaigns with a known lift added, this method caught a "
+                     f"\\$5 lift {found[5]:.0%} of the time, but a \\$3 lift only {found[3]:.0%}.")
+            detection_bars([(lift, share) for lift, share in found.items() if lift])
+            st.caption("Chance of detecting each true weekly lift. Green reaches the usual 80% target.")
 
 
 def show_verdict(campaign, report):
@@ -121,8 +114,8 @@ def show_verdict(campaign, report):
         title = "No answer: the check failed"
         body = f"{WHY_FAILED.get(campaign, '')} **No lift is claimed.**"
         label = "False change found before the campaign, on average, with its 95% interval"
-    verdict_panel(title, body, label, r, report["pass"])
-    st.caption(f"Type {kind}. {dates}. {report['recipients']:,} recipients compared with {report['others']:,} other households.")
+    overview(title, body, label, r, report, report.get("campaign_weeks"))
+    st.caption(f"Type {kind}. {dates}. Fake start dates are weeks of 2017.")
 
 
 def main():

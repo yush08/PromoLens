@@ -4,6 +4,8 @@
 
 Which grocery campaigns were worth running, and who should get the next one?
 
+**[Open the live app](https://yush08.github.io/PromoLens/)** (the first visit takes about 20 seconds to start)
+
 PromoLens estimates campaign lift when campaigns were **not** randomized. The retailer chose
 who received each one, so every comparison is tested at fake start dates before its lift is trusted.
 
@@ -33,9 +35,10 @@ accuracy rules: see the [planted-lift test](docs/readouts/planted_lift.md).
 
 These three were chosen from 27 campaigns: see [the campaign picks](docs/campaign_picks.md).
 
-## See the results
+## Run it yourself
 
-Needs Python 3.12. Run from the project root:
+The [live app](https://yush08.github.io/PromoLens/) is `index.html`, which runs the same Streamlit code in the browser with
+[stlite](https://github.com/whitphx/stlite). To run it with a normal Python server instead, you need Python 3.12. Run from the project root:
 
 ```
 python -m venv .venv
@@ -47,8 +50,6 @@ streamlit run app.py
 On macOS or Linux, activate with `source .venv/bin/activate`. The app shows each campaign's check,
 and for campaign 8 its segments, a profit calculator with your own cost and margin, and the size of
 test needed next. It reads the saved summaries in `reports/`, so it needs no data download.
-
-The app follows your device's light or dark setting. To switch it yourself, use the menu at the top right.
 
 ## Analyze your own campaign
 
@@ -63,8 +64,8 @@ try it without data, choose the made-up sample.
   94.8% of the time.
 - **It was checked** by exporting campaign 8 to CSV and uploading it, which gives the same result as the
   original analysis.
-- **Privacy:** files are read in memory by the computer running the app, and the app doesn't save them.
-  If you host the app online, uploaded customer data goes to that server.
+- **Privacy:** in the live app, Python runs inside your browser, so your files never leave your computer.
+  If you run the app on a server instead, uploaded files go to that server's memory and aren't saved.
 
 ## Rebuild everything
 

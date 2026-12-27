@@ -1,24 +1,17 @@
-# Both themes are defined, so the app follows the device and the menu offers a switch
+# One dark theme on purpose: ui.py draws its cards and charts for a black background
 [theme]
-baseRadius = "6px"
-headingFontSizes = ["2rem", "1.75rem", "1.2rem"]
-headingFontWeights = [700, 650, 600]
-metricValueFontSize = "1.75rem"
-metricValueFontWeight = 600
-
-[theme.light]
-primaryColor = "#1c5cab"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f1f5fa"
-textColor = "#14202e"
-borderColor = "#d5dde7"
-
-[theme.dark]
-primaryColor = "#347dd6"
-backgroundColor = "#000000"
-secondaryBackgroundColor = "#161616"
-textColor = "#ededed"
-borderColor = "#333333"
+base = "dark"
+font = "Urbanist:https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap"
+primaryColor = "#f04a1f"
+backgroundColor = "#070707"
+secondaryBackgroundColor = "#1d1c1d"
+textColor = "#f5f5f5"
+borderColor = "#333233"
+baseRadius = "14px"
+headingFontSizes = ["2.1rem", "1.9rem", "1.25rem"]
+headingFontWeights = [500, 500, 500]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 500
 
 [client]
 toolbarMode = "viewer"

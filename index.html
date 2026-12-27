@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromoLens: which grocery campaigns worked?</title>
+<meta name="description" content="Were three real grocery campaigns worth running? PromoLens tests every answer at fake start dates before trusting it.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'><g fill='%23f04a1f'><rect x='2' y='16' width='6' height='12' rx='3'/><rect x='11' y='10' width='6' height='18' rx='3'/><rect x='20' y='4' width='6' height='24' rx='3' fill='%23ffd027'/></g></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+<style>
+body {margin: 0; background: #070707; color: #f5f5f5; font-family: Urbanist, "Segoe UI", system-ui, sans-serif;}
+#loading {position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: #070707;}
+#loading b {font-size: 28px; font-weight: 600;}
+#loading p {margin: 0; color: #b9b6b9; max-width: 34ch; line-height: 1.5;}
+#loading .bars {display: flex; align-items: flex-end; gap: 7px; height: 52px;}
+#loading i {width: 13px; border-radius: 7px; background: #f04a1f; animation: rise 1.1s ease-in-out infinite alternate;}
+#loading i:nth-child(1) {height: 24px;}
+#loading i:nth-child(2) {height: 38px; animation-delay: 0.2s;}
+#loading i:nth-child(3) {height: 52px; animation-delay: 0.4s; background: #ffd027;}
+@keyframes rise {from {opacity: 0.35;} to {opacity: 1;}}
+@media (prefers-reduced-motion: reduce) {#loading i {animation: none;}}
+</style>
+</head>
+<body>
+<div id="loading" role="status">
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  <b>PromoLens</b>
+  <p id="message">Starting Python in your browser. The first visit takes a little while.</p>
+</div>
+<div id="root"></div>
+<noscript>PromoLens needs JavaScript. The results are also in the README at github.com/yush08/PromoLens.</noscript>
+<script type="module">
+// Runs the Streamlit app in the visitor's browser, so GitHub Pages can host it and uploads never leave their computer
+const loading = document.getElementById("loading");
+const paths = [
+  "app.py", "ui.py", "views/example.py", "views/your_campaign.py", "analysis/engine.py", "analysis/profit.py",
+  "assets/logo.svg", ".streamlit/config.toml", "samples/purchases.csv", "samples/recipients.csv",
+  ...[5, 8, 13].map(c => `reports/campaign_${c}/unmatched.json`),
+  ...["segments", "worth_it", "planted_lift"].map(n => `reports/campaign_8/${n}.json`),
+];
+try {
+  const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js");
+  mount({
+    entrypoint: "app.py",
+    files: Object.fromEntries(paths.map(p => [p, { url: new URL(p, document.baseURI).href }])),
+  }, document.getElementById("root"));
+  const ready = new MutationObserver(() => {
+    if (document.querySelector("#root h1")) { loading.remove(); ready.disconnect(); }
+  });
+  ready.observe(document.getElementById("root"), { childList: true, subtree: true });
+  setTimeout(() => loading.remove(), 90000);  // never hide an error message behind this screen
+} catch (error) {
+  console.error(error);
+  document.getElementById("message").textContent = "PromoLens couldn’t load. Check your connection and refresh the page.";
+}
+</script>
+</body>
+</html>
